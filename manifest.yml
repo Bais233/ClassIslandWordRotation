@@ -1,0 +1,16 @@
+id: bais233.classisland.wordrotation
+name: 高考英语 3500 词轮播
+description: 每隔固定时间在主界面轮换显示一个高考英语大纲词条，含中文释义。
+entranceAssembly: "ClassIslandWordRotation.dll"
+url: https://github.com/Bais233/ClassIslandWordRotation
+version: 1.0.0.0
+apiVersion: 2.1.0.1
+author: Bais233
+icon: icon.png
+readme: README.md
+
+# 插件市场上架所需字段
+repoOwner: Bais233
+repoName: ClassIslandWordRotation
+assetsRoot: master
+supportedOSPlatforms: [Windows, Linux, macOS]

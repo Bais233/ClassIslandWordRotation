@@ -1,0 +1,47 @@
+﻿<controls:ComponentBase x:TypeArguments="settings:WordRotationSettings"
+                        x:Class="ClassIslandWordRotation.Views.Components.WordRotationComponent"
+                        xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                        xmlns:local="clr-namespace:ClassIslandWordRotation.Views.Components"
+                        xmlns:controls="clr-namespace:ClassIsland.Core.Abstractions.Controls;assembly=ClassIsland.Core"
+                        xmlns:settings="clr-namespace:ClassIslandWordRotation.Models"
+                        mc:Ignorable="d"
+                        AttachedToVisualTree="Visual_OnAttachedToVisualTree"
+                        DetachedFromVisualTree="Visual_OnDetachedFromVisualTree"
+                        d:DesignHeight="450" d:DesignWidth="800">
+    <Grid VerticalAlignment="Center"
+          HorizontalAlignment="Center"
+          DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=local:WordRotationComponent}}">
+
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+
+            <!-- 英文单词 -->
+            <TextBlock x:Name="WordTextBlock"
+                       Text="{Binding CurrentWord}"
+                       FontSize="{Binding Settings.WordFontSize}"
+                       FontWeight="SemiBold"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap" />
+
+            <!-- 中文释义 -->
+            <TextBlock x:Name="DefinitionTextBlock"
+                       Text="{Binding CurrentDefinition}"
+                       FontSize="{Binding Settings.DefinitionFontSize}"
+                       Opacity="0.85"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       Margin="0,8,0,0"
+                       IsVisible="{Binding ShowDefinition}" />
+
+            <!-- 进度指示 -->
+            <TextBlock x:Name="IndexTextBlock"
+                       Text="{Binding CurrentIndex}"
+                       FontSize="12"
+                       Opacity="0.5"
+                       TextAlignment="Center"
+                       Margin="0,8,0,0" />
+        </StackPanel>
+    </Grid>
+</controls:ComponentBase>

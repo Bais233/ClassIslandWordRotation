@@ -1,0 +1,14 @@
+# 构建产物
+bin/
+obj/
+cipx/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# 系统文件
+Thumbs.db
+.DS_Store
