@@ -18,6 +18,7 @@ public class WordRotationSettings : INotifyPropertyChanged
     private int _cursor;
     private double _wordFontSize = 48;
     private double _definitionFontSize = 20;
+    private int _definitionMaxLines = 2;
 
     /// <summary>
     /// 轮换间隔（秒）。
@@ -80,6 +81,15 @@ public class WordRotationSettings : INotifyPropertyChanged
     {
         get => _definitionFontSize;
         set => SetField(ref _definitionFontSize, value);
+    }
+
+    /// <summary>
+    /// 中文释义最多显示的行数，超出部分以省略号截断。
+    /// </summary>
+    public int DefinitionMaxLines
+    {
+        get => _definitionMaxLines;
+        set => SetField(ref _definitionMaxLines, value);
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
