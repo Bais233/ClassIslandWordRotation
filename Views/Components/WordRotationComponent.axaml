@@ -11,53 +11,32 @@
                         AttachedToVisualTree="Visual_OnAttachedToVisualTree"
                         DetachedFromVisualTree="Visual_OnDetachedFromVisualTree"
                         d:DesignHeight="450" d:DesignWidth="800">
-    <Grid VerticalAlignment="Center"
+    <Grid ColumnDefinitions="Auto,Auto"
+          VerticalAlignment="Center"
           HorizontalAlignment="Center"
           DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=local:WordRotationComponent}}">
 
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
+        <!-- 英文单词 -->
+        <TextBlock x:Name="WordTextBlock"
+                   Grid.Column="0"
+                   Text="{Binding CurrentWord}"
+                   FontSize="{Binding Settings.WordFontSize}"
+                   FontWeight="SemiBold"
+                   VerticalAlignment="Center"
+                   TextWrapping="Wrap" />
 
-        <!-- 横排：英文单词在左，中文释义在右 -->
-        <Grid Grid.Row="0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-
-            <!-- 英文单词 -->
-            <TextBlock x:Name="WordTextBlock"
-                       Grid.Column="0"
-                       Text="{Binding CurrentWord}"
-                       FontSize="{Binding Settings.WordFontSize}"
-                       FontWeight="SemiBold"
-                       VerticalAlignment="Center"
-                       TextWrapping="Wrap" />
-
-            <!-- 中文释义 -->
-            <TextBlock x:Name="DefinitionTextBlock"
-                       Grid.Column="1"
-                       Margin="20,0,0,0"
-                       MaxWidth="620"
-                       Text="{Binding CurrentDefinition}"
-                       FontSize="{Binding Settings.DefinitionFontSize}"
-                       Opacity="0.85"
-                       VerticalAlignment="Center"
-                       TextWrapping="Wrap"
-                       TextTrimming="CharacterEllipsis"
-                       MaxLines="{Binding Settings.DefinitionMaxLines}"
-                       IsVisible="{Binding ShowDefinition}" />
-        </Grid>
-
-        <!-- 进度指示 -->
-        <TextBlock x:Name="IndexTextBlock"
-                   Grid.Row="1"
-                   Text="{Binding CurrentIndex}"
-                   FontSize="12"
-                   Opacity="0.5"
-                   HorizontalAlignment="Center"
-                   Margin="0,8,0,0" />
+        <!-- 中文释义 -->
+        <TextBlock x:Name="DefinitionTextBlock"
+                   Grid.Column="1"
+                   Margin="20,0,0,0"
+                   MaxWidth="620"
+                   Text="{Binding CurrentDefinition}"
+                   FontSize="{Binding Settings.DefinitionFontSize}"
+                   Opacity="0.85"
+                   VerticalAlignment="Center"
+                   TextWrapping="Wrap"
+                   TextTrimming="CharacterEllipsis"
+                   MaxLines="{Binding Settings.DefinitionMaxLines}"
+                   IsVisible="{Binding ShowDefinition}" />
     </Grid>
 </controls:ComponentBase>

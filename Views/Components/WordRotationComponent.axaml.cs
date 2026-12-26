@@ -28,7 +28,6 @@ public partial class WordRotationComponent : ComponentBase<WordRotationSettings>
 
     private string? _currentWord;
     private string? _currentDefinition;
-    private string? _currentIndex;
 
     public WordRotationComponent()
     {
@@ -51,15 +50,6 @@ public partial class WordRotationComponent : ComponentBase<WordRotationSettings>
     {
         get => _currentDefinition;
         private set => SetField(ref _currentDefinition, value);
-    }
-
-    /// <summary>
-    /// 进度指示，如 "12 / 3824"。
-    /// </summary>
-    public string? CurrentIndex
-    {
-        get => _currentIndex;
-        private set => SetField(ref _currentIndex, value);
     }
 
     /// <summary>
@@ -156,7 +146,6 @@ public partial class WordRotationComponent : ComponentBase<WordRotationSettings>
             return;
         }
 
-        var entries = _wordListService.GetEntries(settings.IncludePhrases);
         var cursor = settings.Cursor;
         var entry = _wordListService.GetNext(
             settings.IncludePhrases,
@@ -171,12 +160,10 @@ public partial class WordRotationComponent : ComponentBase<WordRotationSettings>
         }
 
         CurrentWord = entry.Word;
-        CurrentDefinition = entry.Definition;
-
-        var position = settings.Shuffle
-            ? entries.Count
-            : (cursor % Math.Max(entries.Count, 1)) + 1;
-        CurrentIndex = $"{position} / {entries.Count}";
+        const string placeholder = "na. ";
+        CurrentDefinition = entry.Definition.StartsWith(placeholder, StringComparison.Ordinal)
+            ? entry.Definition[placeholder.Length..]
+            : entry.Definition;
     }
 
     public new event PropertyChangedEventHandler? PropertyChanged;
