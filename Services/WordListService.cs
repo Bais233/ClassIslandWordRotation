@@ -1,4 +1,3 @@
-using System.Reflection;
 using System.Text.Json;
 using ClassIslandWordRotation.Models;
 
@@ -15,6 +14,13 @@ public class WordListService
     {
         PropertyNameCaseInsensitive = true
     };
+
+    private static readonly Lazy<Dictionary<string, string>> ShortDefinitions = new(() =>
+    {
+        using var stream = typeof(WordListService).Assembly.GetManifestResourceStream(
+            "ClassIslandWordRotation.Assets.shortDefinitions.json");
+        return stream is null ? new() : JsonSerializer.Deserialize<Dictionary<string, string>>(stream) ?? new();
+    });
 
     private readonly Random _random = new();
 
@@ -83,6 +89,19 @@ public class WordListService
         var entry = entries[cursor];
         cursor = (cursor + 1) % entries.Count;
         return entry;
+    }
+
+    public static string GetDefinition(WordEntry entry, bool useShortDefinition)
+    {
+        if (useShortDefinition && ShortDefinitions.Value.TryGetValue(entry.Word, out var shortDefinition))
+        {
+            return shortDefinition;
+        }
+
+        const string placeholder = "na. ";
+        return entry.Definition.StartsWith(placeholder, StringComparison.Ordinal)
+            ? entry.Definition[placeholder.Length..]
+            : entry.Definition;
     }
 
     private static List<WordEntry> LoadEntries()

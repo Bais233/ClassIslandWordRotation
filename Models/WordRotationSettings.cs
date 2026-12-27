@@ -15,6 +15,7 @@ public class WordRotationSettings : INotifyPropertyChanged
     private bool _includePhrases = true;
     private bool _shuffle = true;
     private bool _showDefinition = true;
+    private bool _useShortDefinition = true;
     private int _cursor;
     private double _wordFontSize = 48;
     private double _definitionFontSize = 20;
@@ -54,6 +55,15 @@ public class WordRotationSettings : INotifyPropertyChanged
     {
         get => _showDefinition;
         set => SetField(ref _showDefinition, value);
+    }
+
+    /// <summary>
+    /// 是否只显示一到两个常用义。
+    /// </summary>
+    public bool UseShortDefinition
+    {
+        get => _useShortDefinition;
+        set => SetField(ref _useShortDefinition, value);
     }
 
     /// <summary>

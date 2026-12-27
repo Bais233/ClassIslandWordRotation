@@ -45,9 +45,18 @@
 
             <controls2:SettingsExpander IconSource="{controls:FluentIconSource &#xE8F1;}"
                                         Header="显示中文释义"
-                                        Description="在英文单词下方显示中文释义。">
+                                        Description="在英文词条右侧显示中文释义。">
                 <controls2:SettingsExpander.Footer>
                     <ToggleSwitch IsChecked="{Binding Settings.ShowDefinition, Mode=TwoWay}" />
+                </controls2:SettingsExpander.Footer>
+            </controls2:SettingsExpander>
+
+            <controls2:SettingsExpander IconSource="{controls:FluentIconSource &#xE8F1;}"
+                                        Header="精简释义"
+                                        Description="只显示 1～2 个常用义。关闭后显示完整释义。"
+                                        IsEnabled="{Binding Settings.ShowDefinition}">
+                <controls2:SettingsExpander.Footer>
+                    <ToggleSwitch IsChecked="{Binding Settings.UseShortDefinition, Mode=TwoWay}" />
                 </controls2:SettingsExpander.Footer>
             </controls2:SettingsExpander>
 

@@ -35,6 +35,7 @@
   <ItemGroup>
     <!-- 词表以嵌入资源方式随插件分发 -->
     <EmbeddedResource Include="Assets\words.json" />
+    <EmbeddedResource Include="Assets\shortDefinitions.json" />
   </ItemGroup>
 
 </Project>

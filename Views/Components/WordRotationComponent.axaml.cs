@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using Avalonia;
@@ -26,8 +25,7 @@ public partial class WordRotationComponent : ComponentBase<WordRotationSettings>
     private DispatcherTimer? _timer;
     private WordRotationSettings? _boundSettings;
 
-    private string? _currentWord;
-    private string? _currentDefinition;
+    private WordEntry? _currentEntry;
 
     public WordRotationComponent()
     {
@@ -37,20 +35,14 @@ public partial class WordRotationComponent : ComponentBase<WordRotationSettings>
     /// <summary>
     /// 当前显示的英文单词。
     /// </summary>
-    public string? CurrentWord
-    {
-        get => _currentWord;
-        private set => SetField(ref _currentWord, value);
-    }
+    public string? CurrentWord => _currentEntry?.Word;
 
     /// <summary>
     /// 当前显示的中文释义。
     /// </summary>
-    public string? CurrentDefinition
-    {
-        get => _currentDefinition;
-        private set => SetField(ref _currentDefinition, value);
-    }
+    public string? CurrentDefinition => _currentEntry is null
+        ? null
+        : WordListService.GetDefinition(_currentEntry, Settings?.UseShortDefinition ?? true);
 
     /// <summary>
     /// 是否显示中文释义。
@@ -117,6 +109,10 @@ public partial class WordRotationComponent : ComponentBase<WordRotationSettings>
                 OnPropertyChanged(nameof(ShowDefinition));
                 break;
 
+            case nameof(WordRotationSettings.UseShortDefinition):
+                OnPropertyChanged(nameof(CurrentDefinition));
+                break;
+
             case nameof(WordRotationSettings.IncludePhrases):
             case nameof(WordRotationSettings.Shuffle):
                 // 词表范围或取词方式变化后重新取词
@@ -159,11 +155,9 @@ public partial class WordRotationComponent : ComponentBase<WordRotationSettings>
             settings.Cursor = cursor;
         }
 
-        CurrentWord = entry.Word;
-        const string placeholder = "na. ";
-        CurrentDefinition = entry.Definition.StartsWith(placeholder, StringComparison.Ordinal)
-            ? entry.Definition[placeholder.Length..]
-            : entry.Definition;
+        _currentEntry = entry;
+        OnPropertyChanged(nameof(CurrentWord));
+        OnPropertyChanged(nameof(CurrentDefinition));
     }
 
     public new event PropertyChangedEventHandler? PropertyChanged;
@@ -171,17 +165,5 @@ public partial class WordRotationComponent : ComponentBase<WordRotationSettings>
     protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-    }
-
-    protected bool SetField<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)
-    {
-        if (EqualityComparer<T>.Default.Equals(field, value))
-        {
-            return false;
-        }
-
-        field = value;
-        OnPropertyChanged(propertyName);
-        return true;
     }
 }
